@@ -1,0 +1,6 @@
+function main() {
+    print("Hello from JWC");
+
+    setConnectionString();
+    serve(8080);
+}

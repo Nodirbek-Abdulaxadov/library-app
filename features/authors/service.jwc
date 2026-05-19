@@ -1,0 +1,31 @@
+dome AuthorService {
+    function getAll() {
+        return select Author from AppDb.Author;
+    }
+
+    function getById(id: int) {
+        return select Author from AppDb.Author where Author.id == @id first;
+    }
+
+    function create(full_name: string): Author {
+        let a = new Author();
+        a.full_name = full_name;
+        insert a into AppDb.Author;
+        return a;
+    }
+
+    function updateName(id: int, full_name: string): Author? {
+        let a = AuthorService.getById(id);
+        if (a == null) { return null; }
+        a.full_name = full_name;
+        update a in AppDb.Author;
+        return a;
+    }
+
+    function remove(id: int): bool {
+        let a = AuthorService.getById(id);
+        if (a == null) { return false; }
+        delete a from AppDb.Author;
+        return true;
+    }
+}

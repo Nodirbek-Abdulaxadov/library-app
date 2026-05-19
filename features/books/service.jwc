@@ -1,0 +1,35 @@
+dome BookService {
+    function getAll() {
+        return select Book from AppDb.Book;
+    }
+
+    function getById(id: int) {
+        return select Book from AppDb.Book where Book.id == @id first;
+    }
+
+    function create(title: string, comment: string, author_id: int): Book {
+        let b = new Book();
+        b.title = title;
+        b.comment = comment;
+        b.author_id = author_id;
+        insert b into AppDb.Book;
+        return b;
+    }
+
+    function updateFields(id: int, title: string, comment: string, author_id: int): Book? {
+        let b = BookService.getById(id);
+        if (b == null) { return null; }
+        b.title = title;
+        b.comment = comment;
+        b.author_id = author_id;
+        update b in AppDb.Book;
+        return b;
+    }
+
+    function remove(id: int): bool {
+        let b = BookService.getById(id);
+        if (b == null) { return false; }
+        delete b from AppDb.Book;
+        return true;
+    }
+}

@@ -1,0 +1,43 @@
+function listBooks() {
+    return json(BookService.getAll());
+}
+
+function createBook() {
+    validate body {
+        title: required, minLength(2), maxLength(255);
+        comment: required, maxLength(1000);
+        author_id: required;
+    }
+    let req = body();
+    let b = BookService.create(req.title, req.comment, req.author_id);
+    return created(b);
+}
+
+function showBook(id: int) {
+    let b = BookService.getById(id);
+    if (b == null) { return notFound(); }
+    return json(b);
+}
+
+function editBook(id: int) {
+    validate body {
+        title: required, minLength(2), maxLength(255);
+        comment: required, maxLength(1000);
+        author_id: required;
+    }
+    let req = body();
+    let b = BookService.updateFields(id, req.title, req.comment, req.author_id);
+    if (b == null) { return notFound(); }
+    return json(b);
+}
+
+function removeBook(id: int) {
+    if (!BookService.remove(id)) { return notFound(); }
+    return noContent();
+}
+
+route GET    "books"      -> listBooks;
+route POST   "books"      -> createBook;
+route GET    "books/{id}" -> showBook;
+route PUT    "books/{id}" -> editBook;
+route DELETE "books/{id}" -> removeBook;

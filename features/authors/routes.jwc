@@ -1,0 +1,39 @@
+function listAuthors() {
+    return json(AuthorService.getAll());
+}
+
+function createAuthor() {
+    validate body {
+        full_name: required, minLength(2), maxLength(255);
+    }
+    let req = body();
+    let a = AuthorService.create(req.full_name);
+    return created(a);
+}
+
+function showAuthor(id: int) {
+    let a = AuthorService.getById(id);
+    if (a == null) { return notFound(); }
+    return json(a);
+}
+
+function editAuthor(id: int) {
+    validate body {
+        full_name: required, minLength(2), maxLength(255);
+    }
+    let req = body();
+    let a = AuthorService.updateName(id, req.full_name);
+    if (a == null) { return notFound(); }
+    return json(a);
+}
+
+function removeAuthor(id: int) {
+    if (!AuthorService.remove(id)) { return notFound(); }
+    return noContent();
+}
+
+route GET    "authors"      -> listAuthors;
+route POST   "authors"      -> createAuthor;
+route GET    "authors/{id}" -> showAuthor;
+route PUT    "authors/{id}" -> editAuthor;
+route DELETE "authors/{id}" -> removeAuthor;

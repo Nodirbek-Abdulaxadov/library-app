@@ -1,0 +1,15 @@
+dbcontext AppDb : Postgres;
+
+entity Author of AppDb {
+    id int pk autoincrement;
+    full_name varchar(255);
+    books: List<Book> via Book.author_id;
+}
+
+entity Book of AppDb {
+    id int pk autoincrement;
+    title varchar(255);
+    comment varchar(1000);
+    author_id int references Author.id on delete cascade;
+    author: Author via Author.id;
+}
